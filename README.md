@@ -1,6 +1,6 @@
 <h1 align="center">OCCT-Examples</h1>
 
-<p align="center">Progressive C++17 example projects for building 3D CAD viewers and AutoCAD-style document architectures with Open CASCADE Technology (OCCT) and Qt 5.</p>
+<p align="center"><b>Learn to build an OCCT CAD application from scratch: four progressive C++ examples covering 3D viewing, commands, entities, JSON persistence and undo/redo.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

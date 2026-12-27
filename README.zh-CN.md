@@ -1,6 +1,6 @@
 <h1 align="center">OCCT-Examples</h1>
 
-<p align="center">基于 Open CASCADE Technology (OCCT) 与 Qt 5 的渐进式 C++17 示例集合，涵盖基础 3D 视口渲染到类 AutoCAD 文档架构原型。</p>
+<p align="center"><b>从零搭建 OCCT CAD 应用的四个 C++ 实战示例：三维视口、实体与命令管理、JSON 持久化、撤销重做。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
