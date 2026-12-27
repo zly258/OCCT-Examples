@@ -23,24 +23,19 @@ OCCT-Examples collects four standalone CMake subprojects that progress from a mi
 
 Each top-level directory is an independent CMake project with no root `CMakeLists.txt`. The repository progresses from basic viewport rendering to a layered CAD document architecture:
 
-```text
-┌───────────────────┐     ┌────────────────────────────────────────┐
-│     Sample01      │     │                Sample02                │
-│  MainWindow       │────▶│  UIConfig (JSON) ──▶ ActionManager     │
-│  Viewport (OCCT)  │     │  ViewportManager ──▶ Viewport (OCCT)   │
-└───────────────────┘     └────────────────────────────────────────┘
-                                              │
-                                              ▼
-┌─────────────────────────────────────────┐   ┌──────────────────────────────────────┐
-│          occt-autocad-project           │   │               Sample03               │
-│  UI / Viewport ◀──▶ CommandManager      │◀──│  UIConfig / FileAction (JSON I/O)    │
-│        │                 │              │   │  EntityFactory ──▶ 3D Entities       │
-│        ▼                 ▼              │   │  Viewport (OCCT + Coin3D / SoQt)     │
-│  Document / Database (Table, Entities)  │   └──────────────────────────────────────┘
-│        │                                │
-│        ▼                                │
-│  IO (JSON, DXFReader/Writer, STEPReader)│
-└─────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    S1["Sample01: OCCT viewport"]
+    S2["Sample02: UI and actions"]
+    S3["Sample03: entities and JSON I/O"]
+    CAD["occt-autocad-project"]
+    CMD["Commands and undo / redo"]
+    DB["Document database and DXF / STEP"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> CAD
+    CAD --> CMD
+    CAD --> DB
 ```
 
 | Subproject | Primary focus | Key dependencies |

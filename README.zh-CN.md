@@ -23,24 +23,19 @@ OCCT-Examples 收录了四个独立的 CMake 子项目，从最小化的 Qt 5 + 
 
 仓库根目录不包含顶层 `CMakeLists.txt`，四个子目录均为独立构建的 CMake 项目，整体按功能复杂度逐级演进：
 
-```text
-┌───────────────────┐     ┌────────────────────────────────────────┐
-│     Sample01      │     │                Sample02                │
-│  MainWindow       │────▶│  UIConfig (JSON) ──▶ ActionManager     │
-│  Viewport (OCCT)  │     │  ViewportManager ──▶ Viewport (OCCT)   │
-└───────────────────┘     └────────────────────────────────────────┘
-                                              │
-                                              ▼
-┌─────────────────────────────────────────┐   ┌──────────────────────────────────────┐
-│          occt-autocad-project           │   │               Sample03               │
-│  UI / Viewport ◀──▶ CommandManager      │◀──│  UIConfig / FileAction (JSON I/O)    │
-│        │                 │              │   │  EntityFactory ──▶ 3D Entities       │
-│        ▼                 ▼              │   │  Viewport (OCCT + Coin3D / SoQt)     │
-│  Document / Database (Table, Entities)  │   └──────────────────────────────────────┘
-│        │                                │
-│        ▼                                │
-│  IO (JSON, DXFReader/Writer, STEPReader)│
-└─────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    S1["Sample01：OCCT 视口"]
+    S2["Sample02：配置与命令"]
+    S3["Sample03：实体与 JSON 存储"]
+    CAD["occt-autocad-project"]
+    CMD["命令与撤销重做"]
+    DB["文档数据库与 DXF / STEP"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> CAD
+    CAD --> CMD
+    CAD --> DB
 ```
 
 | 子项目 | 核心内容 | 主要依赖 |
